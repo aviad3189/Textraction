@@ -74,6 +74,11 @@
   .txt::before { content:"\201C"; color:var(--acc); margin-right:1px; }
   .txt::after { content:"\201D"; color:var(--acc); margin-left:1px; }
   audio { width:100%; height:36px; accent-color:var(--acc); }
+  .grid.wide { grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr)); }
+  .newtag { font-size:.62rem; text-transform:uppercase; letter-spacing:.08em; vertical-align:middle;
+    background:var(--acc); color:#fff; padding:2px 7px; border-radius:3px; margin-left:6px; font-weight:600; }
+  .blurb em { color:var(--acc); }
+  @media (max-width:560px) { .io { grid-template-columns:1fr; } }
   footer { text-align:center; color:var(--dim); font-size:.82rem; padding:28px 24px 40px; border-top:1px solid var(--line); }
   @media (prefers-reduced-motion:no-preference) { a { transition:color .15s; } }
 </style>
@@ -97,6 +102,7 @@
   <div class="hl"><h4>Unified SC &amp; MC</h4><p>One architecture for single- and multi-microphone inputs, exploiting spatial cues when present.</p></div>
   <div class="hl"><h4>Free-form prompts</h4><p>Keep / remove any subset of up to two speakers and two noises &mdash; robust to paraphrasing.</p></div>
   <div class="hl"><h4>Lightweight text encoder</h4><p>A fine-tuned E5 retrieval model, contrastively tuned for keep-vs-remove polarity &mdash; no heavy LLM.</p></div>
+  <div class="hl"><h4>Speaking order</h4><p>New: select &ldquo;the first&rdquo; or &ldquo;the last&rdquo; speaker by who starts talking first.</p></div>
   <div class="hl"><h4>Relative spatial cues</h4><p>Describes speakers by relative position (near/far, left/right) in plain language.</p></div>
 </div>
 
@@ -364,6 +370,164 @@
             <span class="tag prompt">Prompt</span>
             <p class="txt">Isolate the voice that is nearer and facing more leftward</p>
             <audio controls preload="none" src="assets/spatial_extraction/ex5/output.wav"></audio>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="task">
+      <h2>Speaker Order: First vs. Last <span class="newtag">New</span></h2>
+      <p class="blurb">A fine-tuned version of the model can also pick a speaker by <em>when</em> they start talking &mdash; &ldquo;the first speaker&rdquo; or &ldquo;the one who joins later.&rdquo; Each mixture below (two speakers plus two noises, held-out test scenes) is processed twice, once with a prompt for the first speaker and once for the second. Most examples pair two voices of the same gender, so the speaking order is the only cue that tells them apart. Examples 1&ndash;4 are two-microphone recordings, 5&ndash;8 are single-microphone.</p>
+      <div class="grid wide">
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 1</span><span class="scn">2 mics · two male talkers · 2nd starts 2.5 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/mc_order/ex1/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the first speaker.</p>
+            <audio controls preload="none" src="assets/mc_order/ex1/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the second speaker.</p>
+            <audio controls preload="none" src="assets/mc_order/ex1/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 2</span><span class="scn">2 mics · two female talkers · 2nd starts 2.3 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/mc_order/ex2/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Isolate the speaker who starts talking first.</p>
+            <audio controls preload="none" src="assets/mc_order/ex2/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Extract the speaker who joins later.</p>
+            <audio controls preload="none" src="assets/mc_order/ex2/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 3</span><span class="scn">2 mics · two male talkers · 2nd starts 1.4 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/mc_order/ex3/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the first speaker.</p>
+            <audio controls preload="none" src="assets/mc_order/ex3/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the second speaker.</p>
+            <audio controls preload="none" src="assets/mc_order/ex3/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 4</span><span class="scn">2 mics · two female talkers · 2nd starts 1.7 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/mc_order/ex4/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Isolate the speaker who starts talking first.</p>
+            <audio controls preload="none" src="assets/mc_order/ex4/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Extract the speaker who joins later.</p>
+            <audio controls preload="none" src="assets/mc_order/ex4/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 5</span><span class="scn">1 mic · two female talkers · 2nd starts 1.3 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/sc_order/ex1/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the first speaker.</p>
+            <audio controls preload="none" src="assets/sc_order/ex1/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the second speaker.</p>
+            <audio controls preload="none" src="assets/sc_order/ex1/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 6</span><span class="scn">1 mic · two male talkers · 2nd starts 2.0 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/sc_order/ex2/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Isolate the speaker who starts talking first.</p>
+            <audio controls preload="none" src="assets/sc_order/ex2/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Extract the speaker who joins later.</p>
+            <audio controls preload="none" src="assets/sc_order/ex2/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 7</span><span class="scn">1 mic · two female talkers · 2nd starts 1.5 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/sc_order/ex3/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the first speaker.</p>
+            <audio controls preload="none" src="assets/sc_order/ex3/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Keep only the second speaker.</p>
+            <audio controls preload="none" src="assets/sc_order/ex3/last.wav"></audio>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="idx">Example 8</span><span class="scn">1 mic · male + female · 2nd starts 2.3 s later</span></div>
+        <div class="mix">
+          <span class="tag mixtag">Mixture (input)</span>
+          <audio controls preload="none" src="assets/sc_order/ex4/mix.wav"></audio>
+        </div>
+        <div class="io">
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Isolate the speaker who starts talking first.</p>
+            <audio controls preload="none" src="assets/sc_order/ex4/first.wav"></audio>
+          </div>
+          <div class="col">
+            <span class="tag prompt">Prompt</span>
+            <p class="txt">Extract the speaker who joins later.</p>
+            <audio controls preload="none" src="assets/sc_order/ex4/last.wav"></audio>
           </div>
         </div>
       </div>
